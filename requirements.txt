@@ -1,0 +1,15 @@
+flask
+flask-sqlalchemy
+flask-login
+flask-migrate
+flask-wtf
+email-validator
+werkzeug
+flask-bcrypt
+mysql-connector-python
+python-dotenv
+flask-cors
+pandas
+matplotlib
+chartjs
+xlsxwriter

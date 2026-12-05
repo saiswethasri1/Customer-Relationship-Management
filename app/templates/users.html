@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block header %}User Management{% endblock %}
+{% block content %}
+<div class="glass-card fade-in">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h3 style="margin: 0;">Team Members</h3>
+        <a href="{{ url_for('main.add_user') }}" class="btn-primary"><i class="fas fa-user-plus"></i> New User</a>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Joined</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 0.8rem;">
+                            <img src="https://ui-avatars.com/api/?name={{ user.name }}&background=6366f1&color=fff"
+                                style="width: 32px; height: 32px; border-radius: 8px;" alt="Avatar">
+                            <span style="font-weight: 500;">{{ user.name }}</span>
+                        </div>
+                    </td>
+                    <td>{{ user.email }}</td>
+                    <td>
+                        <span class="status-badge"
+                            style="background: rgba(var(--primary-rgb), 0.1); color: var(--primary);">
+                            {{ user.role }}
+                        </span>
+                    </td>
+                    <td style="color: var(--text-muted); font-size: 0.85rem;">{{ user.created_at.strftime('%b %d, %Y at %I:%M %p')
+                        }}</td>
+                    <td>
+                        {% if user.id != current_user.id %}
+                        <form action="{{ url_for('main.delete_user', id=user.id) }}" method="POST"
+                            onsubmit="return confirm('Delete this user?');">
+                            <button type="submit"
+                                style="background: var(--glass); border: none; padding: 0.5rem; border-radius: 8px; color: #ef4444; cursor: pointer;">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </form>
+                        {% else %}
+                        <span style="color: var(--text-muted); font-size: 0.8rem; font-style: italic;">Current User</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

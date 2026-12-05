@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title if title else "Premium CRM" }} | Antigravity CRM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/font-awesome.min.css') }}">
+    <script src="{{ url_for('static', filename='js/chart.min.js') }}"></script>
+</head>
+
+<body>
+    {% if current_user.is_authenticated %}
+    <aside class="sidebar">
+        <div class="logo" style="margin-bottom: 2rem; font-size: 1.5rem; font-weight: 700; color: var(--primary);">
+            <i class="fas fa-rocket"></i> CRM Pro
+        </div>
+        <nav>
+            <a href="{{ url_for('main.dashboard') }}"
+                class="nav-link {{ 'active' if request.endpoint == 'main.dashboard' }}">
+                <i class="fas fa-th-large"></i> Dashboard
+            </a>
+            <a href="{{ url_for('main.customers') }}"
+                class="nav-link {{ 'active' if request.endpoint == 'main.customers' }}">
+                <i class="fas fa-users"></i> Customers
+            </a>
+            <a href="{{ url_for('main.leads') }}" class="nav-link {{ 'active' if request.endpoint == 'main.leads' }}">
+                <i class="fas fa-funnel-dollar"></i> Leads
+            </a>
+            <a href="{{ url_for('main.deals') }}" class="nav-link {{ 'active' if request.endpoint == 'main.deals' }}">
+                <i class="fas fa-handshake"></i> Deals
+            </a>
+            <a href="{{ url_for('main.tickets') }}"
+                class="nav-link {{ 'active' if request.endpoint == 'main.tickets' }}">
+                <i class="fas fa-ticket-alt"></i> Support
+            </a>
+            {% if current_user.role == 'Admin' %}
+            <a href="{{ url_for('main.reports') }}"
+                class="nav-link {{ 'active' if request.endpoint == 'main.reports' }}">
+                <i class="fas fa-chart-pie"></i> Reports
+            </a>
+            <a href="{{ url_for('main.users') }}" class="nav-link {{ 'active' if request.endpoint == 'main.users' }}">
+                <i class="fas fa-user-shield"></i> Users
+            </a>
+            {% endif %}
+        </nav>
+        <div style="position: absolute; bottom: 2rem; width: 80%;">
+            <a href="{{ url_for('main.logout') }}" class="nav-link" style="color: #ef4444;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </aside>
+    <main class="main-content">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h1>{% block header %}{% endblock %}</h1>
+            <div class="user-profile glass-card"
+                style="padding: 0.5rem 1rem; display: flex; align-items: center; border-radius: 12px;">
+                <div style="margin-right: 1rem; text-align: right;">
+                    <div style="font-weight: 600; font-size: 0.9rem;">{{ current_user.name }}</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">{{ current_user.role }}</div>
+                </div>
+                <img src="https://ui-avatars.com/api/?name={{ current_user.name }}&background=6366f1&color=fff"
+                    style="width: 32px; height: 32px; border-radius: 8px;" alt="Avatar">
+            </div>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category if category in ['success', 'danger'] else 'info' }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+    {% else %}
+    {% block auth_content %}{% endblock %}
+    {% endif %}
+
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block header %}{{ "Edit Sales Lead" if lead else "New Sales Lead" }}{% endblock %}
+{% block content %}
+<div class="glass-card fade-in" style="max-width: 600px; margin: 0 auto;">
+    <form method="POST">
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Select
+                Customer</label>
+            <select name="customer_id" required
+                style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none;">
+                <option value="" disabled {{ 'selected' if not lead else '' }}>Choose a customer...</option>
+                {% for customer in customers %}
+                <option value="{{ customer.id }}" style="background: var(--bg-dark);" {{ 'selected' if lead and
+                    lead.customer_id==customer.id else '' }}>{{ customer.name }} ({{ customer.company }})</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Lead
+                Source</label>
+            <select name="source" required
+                style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none;">
+                {% for src in ["Website", "Referral", "Cold Call", "LinkedIn", "Event"] %}
+                <option value="{{ src }}" style="background: var(--bg-dark);" {{ 'selected' if lead and lead.source==src
+                    else '' }}>{{ src }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        {% if lead %}
+        <div style="margin-bottom: 2rem;">
+            <label
+                style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Status</label>
+            <select name="status" required
+                style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none;">
+                {% for stat in ["New", "Contacted", "Interested", "Converted"] %}
+                <option value="{{ stat }}" style="background: var(--bg-dark);" {{ 'selected' if lead.status==stat
+                    else '' }}>{{ stat }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endif %}
+
+        <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+            <a href="{{ url_for('main.leads') }}" class="btn-primary"
+                style="background: transparent; border: 1px solid var(--border); color: var(--text-muted); text-decoration: none; text-align: center; padding: 0.8rem 1.5rem;">Cancel</a>
+            <button type="submit" class="btn-primary">{{ "Update Lead" if lead else "Create Lead" }}</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

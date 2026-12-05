@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block header %}{{ "Edit Ticket" if ticket else "Open Support Ticket" }}{% endblock %}
+{% block content %}
+<div class="glass-card fade-in" style="max-width: 600px; margin: 0 auto;">
+    <form method="POST">
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Select
+                Customer</label>
+            <select name="customer_id" required
+                style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none;">
+                <option value="" disabled {{ 'selected' if not ticket else '' }}>Choose a customer...</option>
+                {% for customer in customers %}
+                <option value="{{ customer.id }}" style="background: var(--bg-dark);" {{ 'selected' if ticket and
+                    ticket.customer_id==customer.id else '' }}>{{ customer.name }} ({{ customer.company }})</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label
+                style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Subject</label>
+            <input type="text" name="subject" required placeholder="Brief description of the issue"
+                value="{{ ticket.subject if ticket else '' }}"
+                style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label
+                style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Description</label>
+            <textarea name="description" rows="5" required placeholder="Provide more details about the problem..."
+                style="width: 100%; padding: 0.8rem 1rem; background: rgba(0,0,0,0.2); border: 1px solid var(--border); border-radius: 8px; color: white; outline: none; resize: none;">{{ ticket.description if ticket else '' }}</textarea>
+        </div>
+
+        {% if ticket %}
+        <div style="margin-bottom: 2rem;">
+            <label
+                style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Status</label>
+            <select name="status" required
+                style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none;">
+                {% for stat in ["Open", "In Progress", "Resolved", "Closed"] %}
+                <option value="{{ stat }}" style="background: var(--bg-dark);" {{ 'selected' if ticket.status==stat
+                    else '' }}>{{ stat }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endif %}
+
+        <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+            <a href="{{ url_for('main.tickets') }}" class="btn-primary"
+                style="background: transparent; border: 1px solid var(--border); color: var(--text-muted); text-decoration: none; text-align: center; padding: 0.8rem 1.5rem;">Cancel</a>
+            <button type="submit" class="btn-primary">{{ "Update Ticket" if ticket else "Submit Ticket" }}</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block header %}{{ "Edit Deal" if deal else "Create New Deal" }}{% endblock %}
+{% block content %}
+<div class="glass-card fade-in" style="max-width: 600px; margin: 0 auto;">
+    <form method="POST">
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Select
+                Lead</label>
+            <select name="lead_id" required
+                style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none;">
+                <option value="" disabled {{ 'selected' if not deal else '' }}>Choose an active lead...</option>
+                {% for lead in leads %}
+                <option value="{{ lead.id }}" style="background: var(--bg-dark);" {{ 'selected' if deal and
+                    deal.lead_id==lead.id else '' }}>{{ lead.customer.name }} - {{ lead.source }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Deal
+                Value ($)</label>
+            <input type="number" step="0.01" name="value" required placeholder="5000.00"
+                value="{{ deal.value if deal else '' }}"
+                style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Expected
+                Close Date</label>
+            <input type="date" name="close_date" required
+                value="{{ deal.close_date.strftime('%Y-%m-%d') if deal else '' }}"
+                style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none;">
+        </div>
+
+        {% if deal %}
+        <div style="margin-bottom: 2rem;">
+            <label
+                style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Stage</label>
+            <select name="stage" required
+                style="width: 100%; padding: 0.8rem 1rem; background: rgba(0,0,0,0.2); border: 1px solid var(--border); border-radius: 8px; color: white; outline: none;">
+                {% for stg in ["Prospect", "Proposal Sent", "Negotiation", "Closed Won", "Closed Lost"] %}
+                <option value="{{ stg }}" style="background: var(--bg-dark);" {{ 'selected' if deal.stage==stg else ''
+                    }}>{{ stg }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endif %}
+
+        <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+            <a href="{{ url_for('main.deals') }}" class="btn-primary"
+                style="background: transparent; border: 1px solid var(--border); color: var(--text-muted); text-decoration: none; text-align: center; padding: 0.8rem 1.5rem;">Cancel</a>
+            <button type="submit" class="btn-primary">{{ "Update Deal" if deal else "Create Deal" }}</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

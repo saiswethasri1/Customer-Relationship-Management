@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block header %}{{ "Edit Customer" if customer else "New Customer" }}{% endblock %}
+{% block content %}
+<div class="glass-card fade-in" style="max-width: 600px; margin: 0 auto;">
+    <form method="POST">
+        <div style="display: grid; gap: 1.5rem;">
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Full
+                    Name</label>
+                <input type="text" name="name" required placeholder="John Doe"
+                    value="{{ customer.name if customer else '' }}"
+                    style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none;">
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <label
+                        style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Email
+                        Address</label>
+                    <input type="email" name="email" required placeholder="john@example.com"
+                        value="{{ customer.email if customer else '' }}"
+                        style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none;">
+                </div>
+                <div>
+                    <label
+                        style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Phone
+                        Number</label>
+                    <input type="text" name="phone" placeholder="+1 (555) 000-0000"
+                        value="{{ customer.phone if customer else '' }}"
+                        style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none;">
+                </div>
+            </div>
+            <div>
+                <label
+                    style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Company</label>
+                <input type="text" name="company" placeholder="Acme Inc."
+                    value="{{ customer.company if customer else '' }}"
+                    style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none;">
+            </div>
+            <div>
+                <label
+                    style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Address</label>
+                <input type="text" name="address" placeholder="123 Street Name"
+                    value="{{ customer.address if customer else '' }}"
+                    style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none;">
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <label
+                        style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">City</label>
+                    <input type="text" name="city" placeholder="New York"
+                        value="{{ customer.city if customer else '' }}"
+                        style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none;">
+                </div>
+                <div>
+                    <label
+                        style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Status</label>
+                    <select name="status"
+                        style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none;">
+                        <option value="Active" {{ 'selected' if customer and customer.status=='Active' else '' }}>Active
+                        </option>
+                        <option value="Inactive" {{ 'selected' if customer and customer.status=='Inactive' else '' }}>
+                            Inactive</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn-primary" style="flex: 2;">{{ "Update Customer" if customer else "Save
+                Customer" }}</button>
+            <a href="{{ url_for('main.customers') }}" class="btn-primary"
+                style="flex: 1; background: transparent; border: 1px solid var(--border); color: var(--text-muted); text-align: center; text-decoration: none;">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

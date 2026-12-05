@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Invoice #{{ deal.id }}{% endblock %}
+{% block header %}Sales Invoice{% endblock %}
+
+{% block content %}
+<div class="glass-card" id="invoice" style="max-width: 800px; margin: 0 auto; padding: 3rem;">
+    <div
+        style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 3rem; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 2rem;">
+        <div>
+            <h1 style="color: var(--primary); margin: 0; font-size: 2rem;">INVOICE</h1>
+            <p style="color: var(--text-muted); margin: 0.5rem 0 0;">#INV-{{ deal.id }}-{{
+                deal.created_at.strftime('%Y') if deal.created_at else 'N/A' }}</p>
+        </div>
+        <div style="text-align: right;">
+            <p style="font-weight: 700; margin: 0;">CRM Pro Solutions</p>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0.2rem 0;">123 Business Avenue, Tech City</p>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">contact@crmpro.com</p>
+        </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; margin-bottom: 3rem;">
+        <div>
+            <p
+                style="text-transform: uppercase; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 1rem;">
+                Bill To:</p>
+            <p style="font-weight: 700; margin: 0; font-size: 1.1rem;">{{ deal.lead.customer.name }}</p>
+            <p style="color: var(--text-muted); margin: 0.3rem 0;">{{ deal.lead.customer.company }}</p>
+            <p style="color: var(--text-muted); margin: 0.3rem 0;">{{ deal.lead.customer.email }}</p>
+            <p style="color: var(--text-muted); margin: 0;">{{ deal.lead.customer.address }}</p>
+        </div>
+        <div style="text-align: right;">
+            <div style="margin-bottom: 1.5rem;">
+                <p
+                    style="text-transform: uppercase; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin: 0;">
+                    Issue Date:</p>
+                <p style="font-weight: 600; margin: 0.2rem 0;">{{ deal.created_at.strftime('%B %d, %Y') if
+                    deal.created_at else 'N/A' }}</p>
+            </div>
+            <div>
+                <p
+                    style="text-transform: uppercase; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin: 0;">
+                    Due Date:</p>
+                <p style="font-weight: 600; margin: 0.2rem 0;">{{ deal.close_date.strftime('%B %d, %Y') if
+                    deal.close_date else 'N/A' }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-container" style="margin-bottom: 2rem;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 2px solid rgba(0,0,0,0.05);">
+                    <th style="padding: 1rem 0.5rem; text-align: left;">Description</th>
+                    <th style="padding: 1rem 0.5rem; text-align: right;">Stage</th>
+                    <th style="padding: 1rem 0.5rem; text-align: right;">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+                    <td style="padding: 1.5rem 0.5rem;">
+                        <p style="font-weight: 700; margin: 0;">Service Agreement: {{ deal.lead.source }} Lead</p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0.3rem 0;">Project closing under
+                            "{{ deal.stage }}" status.</p>
+                    </td>
+                    <td style="padding: 1.5rem 0.5rem; text-align: right; vertical-align: top;">{{ deal.stage }}</td>
+                    <td style="padding: 1.5rem 0.5rem; text-align: right; vertical-align: top; font-weight: 700;">${{
+                        "{:,.2f}".format(deal.value) }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end;">
+        <div style="width: 250px;">
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                <span style="color: var(--text-muted);">Subtotal:</span>
+                <span style="font-weight: 600;">${{ "{:,.2f}".format(deal.value) }}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                <span style="color: var(--text-muted);">Tax (0%):</span>
+                <span style="font-weight: 600;">$0.00</span>
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; padding: 1rem 0; border-top: 2px solid var(--primary); margin-top: 1rem;">
+                <span style="font-weight: 700; font-size: 1.2rem;">Total:</span>
+                <span style="font-weight: 700; font-size: 1.2rem; color: var(--primary);">${{
+                    "{:,.2f}".format(deal.value) }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top: 4rem; text-align: center; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 2rem;">
+        <p style="font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem;">Thank you for your business!</p>
+        <button onclick="window.print()" class="btn btn-primary" style="margin-top: 1rem;"><i class="fas fa-print"></i>
+            Print Invoice</button>
+    </div>
+</div>
+{% endblock %}

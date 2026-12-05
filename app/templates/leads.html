@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block header %}Leads Management{% endblock %}
+{% block content %}
+<div class="glass-card fade-in">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h3 style="margin: 0;">Potential Clients</h3>
+        <a href="{{ url_for('main.add_lead') }}" class="btn-primary"><i class="fas fa-plus"></i> New Lead</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        {% set statuses = ['New', 'Contacted', 'Interested', 'Converted'] %}
+        {% for status in statuses %}
+        <div class="glass-card" style="background: rgba(0,0,0,0.1); display: flex; flex-direction: column;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h4 style="font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">{{
+                    status }}</h4>
+                {% set status_leads = leads | selectattr("status", "equalto", status) | list %}
+                <span
+                    style="background: var(--glass); padding: 0.2rem 0.6rem; border-radius: 10px; font-size: 0.8rem;">{{
+                    status_leads | length }}</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 1rem; min-height: 200px;">
+                {% if status_leads %}
+                {% for lead in status_leads %}
+                <div class="glass-card" style="padding: 1rem; background: var(--bg-card); position: relative;">
+                    <div style="position: absolute; right: 0.5rem; top: 0.5rem; display: flex; gap: 0.5rem;">
+                        <div
+                            style="font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 10px; background: rgba(34, 197, 94, 0.1); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.2);">
+                            Score: 85
+                        </div>
+                        <div style="display: flex; gap: 0.25rem;">
+                            <a href="{{ url_for('main.edit_lead', id=lead.id) }}"
+                                style="color: var(--text-muted); font-size: 0.8rem;"><i class="fas fa-edit"></i></a>
+                            <form action="{{ url_for('main.delete_lead', id=lead.id) }}" method="POST"
+                                style="display: inline;" onsubmit="return confirm('Delete lead?');">
+                                <button type="submit"
+                                    style="background: none; border: none; color: #ef4444; font-size: 0.8rem; cursor: pointer; padding: 0;"><i
+                                        class="fas fa-trash"></i></button>
+                            </form>
+                        </div>
+                    </div>
+                    <div style="font-weight: 600; font-size: 0.95rem; margin-bottom: 0.5rem; margin-top: 0.5rem;">{{
+                        lead.customer.name }}</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+                        <i class="fas fa-link"></i> {{ lead.source }}
+                    </div>
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--border);">
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">{{ lead.created_at.strftime('%b %d')
+                            }}</div>
+                        <a href="{{ url_for('main.customer_detail', id=lead.customer_id) }}"
+                            style="font-size: 0.8rem; color: var(--primary); text-decoration: none;">View Profile</a>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div
+                    style="flex: 1; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--border); border-radius: 12px; color: var(--text-muted); font-size: 0.8rem;">
+                    No leads
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

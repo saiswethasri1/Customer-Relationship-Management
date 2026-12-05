@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block header %}Customer Profile{% endblock %}
+{% block content %}
+<div class="fade-in">
+    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+        <!-- Left: Profile Info -->
+        <div class="glass-card">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <img src="https://ui-avatars.com/api/?name={{ customer.name }}&size=128&background=6366f1&color=fff"
+                    style="width: 120px; height: 120px; border-radius: 24px; margin-bottom: 1rem; box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);">
+                <h2 style="margin-bottom: 0.25rem;">{{ customer.name }}</h2>
+                <p style="color: var(--text-muted);">{{ customer.company }}</p>
+                <span class="status-badge status-{{ customer.status.lower() }}"
+                    style="margin-top: 1rem; display: inline-block;">
+                    {{ customer.status }}
+                </span>
+            </div>
+
+            <div
+                style="display: flex; flex-direction: column; gap: 1.5rem; border-top: 1px solid var(--border); padding-top: 2rem;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div class="stat-icon" style="width: 32px; height: 32px; font-size: 1rem;"><i
+                            class="fas fa-envelope"></i></div>
+                    <div style="font-size: 0.9rem;">{{ customer.email }}</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div class="stat-icon" style="width: 32px; height: 32px; font-size: 1rem;"><i
+                            class="fas fa-phone"></i></div>
+                    <div style="font-size: 0.9rem;">{{ customer.phone }}</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div class="stat-icon" style="width: 32px; height: 32px; font-size: 1rem;"><i
+                            class="fas fa-map-marker-alt"></i></div>
+                    <div style="font-size: 0.9rem;">{{ customer.city }}, {{ customer.address }}</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 0.8rem;">
+                <a href="https://wa.me/{{ customer.phone|replace('-', '')|replace(' ', '') }}" target="_blank"
+                    class="btn-primary" style="text-align: center; background: #25d366; text-decoration: none;">
+                    <i class="fab fa-whatsapp"></i> WhatsApp Message
+                </a>
+                <a href="{{ url_for('main.edit_customer', id=customer.id) }}" class="btn-primary"
+                    style="text-align: center; background: transparent; border: 1px solid var(--border); color: var(--text-main); text-decoration: none;">
+                    <i class="fas fa-edit"></i> Edit Profile
+                </a>
+                {% if current_user.role == 'Admin' %}
+                <form action="{{ url_for('main.delete_customer', id=customer.id) }}" method="POST"
+                    onsubmit="return confirm('Are you sure?');">
+                    <button type="submit" class="btn-primary"
+                        style="width: 100%; background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; color: #ef4444;">
+                        <i class="fas fa-trash"></i> Delete Customer
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Right: Activity & Files -->
+        <div style="display: flex; flex-direction: column; gap: 2rem;">
+            <!-- Document Upload -->
+            <div class="glass-card">
+                <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-file-upload"></i> Customer Documents</h3>
+                <form action="{{ url_for('main.upload_file') }}" method="POST" enctype="multipart/form-data"
+                    style="display: flex; gap: 1rem; align-items: center;">
+                    <input type="hidden" name="customer_id" value="{{ customer.id }}">
+                    <input type="file" name="file" required
+                        style="flex: 1; padding: 0.5rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main);">
+                    <button type="submit" class="btn-primary" style="padding: 0.8rem 1.5rem;">Upload</button>
+                </form>
+                <div style="margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    {% if customer.files %}
+                    {% for file in customer.files %}
+                    <div
+                        style="padding: 1rem; background: var(--glass); border-radius: 12px; display: flex; align-items: center; gap: 1rem; position: relative;">
+                        <i class="fas {{ 'fa-file-pdf' if file.filename.endswith('.pdf') else 'fa-file-alt' }} {{ 'file-pdf' if file.filename.endswith('.pdf') else 'file-default' }}"
+                            style="font-size: 1.5rem;"></i>
+                        <div style="flex: 1; overflow: hidden;">
+                            <div style="font-size: 0.9rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"
+                                title="{{ file.original_name }}">{{ file.original_name }}</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">{{ file.size }} • {{
+                                file.uploaded_at.strftime('%b %d, %Y') }}</div>
+                        </div>
+                        <a href="{{ url_for('main.download_file', file_id=file.id) }}"
+                            style="color: var(--primary); background: var(--bg-main); width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid var(--border);">
+                            <i class="fas fa-download"></i>
+                        </a>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <div
+                        style="grid-column: span 2; text-align: center; padding: 1rem; color: var(--text-muted); font-size: 0.85rem; border: 1px dashed var(--border); border-radius: 12px;">
+                        No documents uploaded yet.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Notes/History -->
+            <div class="glass-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3><i class="fas fa-history"></i> Interaction History</h3>
+                    <button onclick="document.getElementById('noteForm').style.display = 'block'" class="btn-primary"
+                        style="padding: 0.5rem 1rem; font-size: 0.8rem;">Add Note</button>
+                </div>
+
+                <div id="noteForm"
+                    style="display: none; margin-bottom: 2rem; background: var(--glass); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border);">
+                    <form action="{{ url_for('main.add_note', id=customer.id) }}" method="POST">
+                        <textarea name="description" placeholder="Type your note here..." required
+                            style="width: 100%; height: 100px; padding: 1rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); margin-bottom: 1rem; font-family: inherit; resize: none;"></textarea>
+                        <div style="display: flex; gap: 1rem;">
+                            <button type="submit" class="btn-primary" style="padding: 0.6rem 1.2rem;">Save Note</button>
+                            <button type="button" onclick="document.getElementById('noteForm').style.display = 'none'"
+                                style="padding: 0.6rem 1.2rem; background: transparent; border: 1px solid var(--border); color: var(--text-main); border-radius: 8px; cursor: pointer;">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    {% if activities %}
+                    {% for activity in activities %}
+                    <div class="interaction-item type-{{ activity.type.lower() }}">
+                        <div class="interaction-dot"></div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span style="font-weight: 600;">{{ activity.type }}</span>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">{{
+                                activity.created_at.strftime('%b %d, %Y %I:%M %p') }}</span>
+                        </div>
+                        <p style="font-size: 0.9rem; line-height: 1.5; color: var(--text-muted);">{{
+                            activity.description }}</p>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <div style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                        <i class="fas fa-comment-slash"
+                            style="font-size: 2rem; display: block; margin-bottom: 1rem; opacity: 0.3;"></i>
+                        No interaction history found for this customer.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

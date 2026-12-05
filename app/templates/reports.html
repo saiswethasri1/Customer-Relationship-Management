@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Reports & Analytics{% endblock %}
+{% block header %}Reports & Analytics{% endblock %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <!-- Conversion Rate -->
+    <div class="glass-card stat-card">
+        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+            <i class="fas fa-chart-line"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ "%.1f"|format(conversion_rate) }}%</h3>
+            <p>Lead Conversion Rate</p>
+        </div>
+    </div>
+
+    <!-- Monthly Revenue Summary -->
+    <div class="glass-card" style="grid-column: span 2;">
+        <h2 style="margin-bottom: 1.5rem;"><i class="fas fa-calendar-alt"></i> Monthly Sales Report</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Total Revenue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sale in monthly_sales %}
+                    <tr>
+                        <td style="font-weight: 600;">{{ sale.month }}</td>
+                        <td style="color: var(--primary); font-weight: 700;">${{ "{:,.2f}".format(sale.total) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Employee Performance -->
+    <div class="glass-card" style="grid-column: span 3;">
+        <h2 style="margin-bottom: 1.5rem;"><i class="fas fa-user-tie"></i> Employee Performance Report</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Deals Won</th>
+                        <th>Total Revenue Generated</th>
+                        <th>Performance Rank</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for stat in user_stats %}
+                    <tr>
+                        <td style="font-weight: 600;">{{ stat.name }}</td>
+                        <td>{{ stat.deal_count }}</td>
+                        <td style="color: var(--primary); font-weight: 700;">${{ "{:,.2f}".format(stat.total_value) }}
+                        </td>
+                        <td>
+                            {% if stat.total_value > 5000 %}
+                            <span class="badge badge-success">Top Performer</span>
+                            {% elif stat.total_value > 2000 %}
+                            <span class="badge badge-primary">Steady</span>
+                            {% else %}
+                            <span class="badge badge-info">Improving</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% if not user_stats %}
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 2rem;">No
+                            performance data available yet.</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block header %}New Team Member{% endblock %}
+{% block content %}
+<div class="glass-card fade-in" style="max-width: 500px; margin: 0 auto;">
+    <form method="POST">
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Full
+                Name</label>
+            <input type="text" name="name" required placeholder="Jane Doe"
+                style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Email
+                Address</label>
+            <input type="email" name="email" required placeholder="jane@crm.com"
+                style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Initial
+                Password</label>
+            <input type="password" name="password" required placeholder="••••••••"
+                style="width: 100%; padding: 0.8rem 1rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); outline: none;">
+        </div>
+
+        <div style="margin-bottom: 2rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Access
+                Role</label>
+            <select name="role" required
+                style="width: 100%; padding: 0.8rem 1rem; background: rgba(0,0,0,0.2); border: 1px solid var(--border); border-radius: 8px; color: white; outline: none;">
+                <option value="Sales" style="background: var(--bg-dark);">Sales Agent</option>
+                <option value="Support" style="background: var(--bg-dark);">Support Specialist</option>
+                <option value="Admin" style="background: var(--bg-dark);">System Administrator</option>
+            </select>
+        </div>
+
+        <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+            <a href="{{ url_for('main.users') }}" class="btn-primary"
+                style="background: transparent; border: 1px solid var(--border); color: var(--text-muted); text-decoration: none; text-align: center; padding: 0.8rem 1.5rem;">Cancel</a>
+            <button type="submit" class="btn-primary">Create Account</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
