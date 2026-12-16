@@ -1,85 +1,79 @@
-## Things to be explained in the course:
-1. What is Ledger? More details here: https://internetcomputer.org/docs/current/developer-docs/integrations/ledger/
-2. What is Internet Identity? More details here: https://internetcomputer.org/internet-identity
-3. What is Principal, Identity, Address? https://internetcomputer.org/internet-identity | https://yumimarketplace.medium.com/whats-the-difference-between-principal-id-and-account-id-3c908afdc1f9
-4. Canister-to-canister communication and how multi-canister development is done? https://medium.com/icp-league/explore-backend-multi-canister-development-on-ic-680064b06320
+# 🤝 Premium Flask CRM
 
-## Getting started
+A full-stack Customer Relationship Management system built with **Flask**, **SQLite/MySQL**, and a modern **glassmorphism UI**. It manages customers, leads, deals, and support tickets in one place and gives management a live dashboard to track business performance.
 
-To get started developing in the browser, click this button:
+## 🚀 Key Features
 
-[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/dacadeorg/icp-azle-201)
+- 🔐 **Authentication & RBAC:** secure login with Admin, Sales, and Support roles
+- 📊 **Dashboard:** KPI cards and a sales pipeline chart (customers, leads, deals, revenue, recent tickets) built with Chart.js
+- 👥 **Customer management:** full CRUD with global search and city-based data
+- 🧲 **Lead pipeline:** visual board to track leads stage by stage (New, Contacted, Interested, Converted)
+- 💰 **Sales deals:** track deal value, stages, and close dates
+- 🎫 **Support tickets:** integrated ticket system for resolving customer issues
+- 🕒 **Activity timeline:** history of recent actions and events
+- 📱 **Responsive design:** mobile-friendly sidebar and glass-style cards
 
-If you rather want to use GitHub Codespaces, click this button instead:
+## 🛠️ Tech Stack
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/dacadeorg/icp-azle-201?quickstart=1)
+| Layer | Technology |
+|-------|------------|
+| Backend | Python, Flask, SQLAlchemy, Flask-Login |
+| Database | SQLite (development) / MySQL (production-ready) |
+| Frontend | HTML5, CSS3, JavaScript (ES6) |
+| Charts & Icons | Chart.js, FontAwesome 6 |
 
-**NOTE**: After deploying your canisters in GitHub Codespaces, run `./canister_urls.py` and click the links that are shown there.
+## 📦 Installation & Setup
 
-If you prefer running VS Code locally and not in the browser, click "Codespaces: ..." or "Gitpod" in the bottom left corner and select "Open in VS Code" in the menu that appears. 
-If prompted, proceed by installing the recommended plugins for VS Code.
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/saiswethasri1/Customer-Relationship-Management.git
+   cd Customer-Relationship-Management
+   ```
+2. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. **Seed the database** (creates tables and adds demo data)
+   ```bash
+   python seed_data.py
+   ```
+4. **Run the application**
+   ```bash
+   python run.py
+   ```
+5. **Open** `http://127.0.0.1:5003` in your browser
 
-To develop fully locally, first install [Docker](https://www.docker.com/get-started/) and [VS Code](https://code.visualstudio.com/) and start them on your machine.
-Next, click the following button to open the dev container locally:
+## 🔑 Demo Credentials
 
-[![Open locally in Dev Containers](https://img.shields.io/static/v1?label=Dev%20Containers&message=Open&color=blue&logo=visualstudiocode)](https://vscode.dev/redirect?url=vscode://ms-vscode-remote.remote-containers/cloneInVolume?url=https://github.com/dacadeorg/icp-azle-201)
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | `admin@crm.com` | `admin123` |
 
-## Customer Relationship Management
+> ⚠️ Demo data only. Change these credentials before deploying anywhere public.
 
-This code defines a Customer Relationship Management (CRM) application built on a decentralized platform (Dapp). It allows you to create, read, update, and delete customer information. You can track interactions (e.g., inquiries, support calls) and purchases for each customer. Additionally, it lets you filter interactions by status and view a customer's specific interactions and purchases. Error handling ensures data integrity. This Dapp offers a foundation to manage customer data and interactions in a secure and transparent way.
+## 📁 Project Structure
 
 
-## How to deploy canisters implemented in the course
-
-### Ledger canister
-`./deploy-local-ledger.sh` - deploys a local Ledger canister. IC works differently when run locally so there is no default network token available and you have to deploy it yourself. Remember that it's not a token like ERC-20 in Ethereum, it's a native token for ICP, just deployed separately.
-This canister is described in the `dfx.json`:
 ```
-	"ledger_canister": {
-  	"type": "custom",
-  	"candid": "https://raw.githubusercontent.com/dfinity/ic/928caf66c35627efe407006230beee60ad38f090/rs/rosetta-api/icp_ledger/ledger.did",
-  	"wasm": "https://download.dfinity.systems/ic/928caf66c35627efe407006230beee60ad38f090/canisters/ledger-canister.wasm.gz",
-  	"remote": {
-    	"id": {
-      	"ic": "ryjl3-tyaaa-aaaaa-aaaba-cai"
-    	}
-  	}
-	}
+├── app/              # Flask package: routes, models, app factory
+├── templates/        # Jinja2 HTML templates
+├── static/
+│   ├── css/          # style.css + creative.css (background and fonts)
+│   └── js/           # Chart.js
+├── config.py         # App configuration
+├── run.py            # Entry point
+├── seed_data.py      # Demo data (use --reset to start fresh)
+├── tests_crm.py      # Unit tests
+└── requirements.txt
 ```
-`remote.id.ic` - that is the principal of the Ledger canister and it will be available by this principal when you work with the ledger.
 
-Also, in the scope of this script, a minter identity is created which can be used for minting tokens
-for the testing purposes.
-Additionally, the default identity is pre-populated with 1000_000_000_000 e8s which is equal to 10_000 * 10**8 ICP.
-The decimals value for ICP is 10**8.
+## 🎯 What I Learned
+- Building a full-stack web app from frontend to database
+- Implementing role-based access control and authentication
+- Designing a KPI dashboard with Chart.js
+- Modeling relational data with SQLAlchemy
 
-List identities:
-`dfx identity list`
+## 👩‍💻 Author
+**Suda Sai Swetha Sri**
 
-Switch to the minter identity:
-`dfx identity use minter`
-
-Transfer ICP:
-`dfx ledger transfer <ADDRESS>  --memo 0 --icp 100 --fee 0`
-where:
- - `--memo` is some correlation id that can be set to identify some particular transactions (we use that in the marketplace canister).
- - `--icp` is the transfer amount
- - `--fee` is the transaction fee. In this case it's 0 because we make this transfer as the minter idenity thus this transaction is of type MINT, not TRANSFER.
- - `<ADDRESS>` is the address of the recipient. To get the address from the principal, you can use the helper function from the marketplace canister - `getAddressFromPrincipal(principal: Principal)`, it can be called via the Candid UI.
-
-
-### Internet identity canister
-
-`dfx deploy internet_identity` - that is the canister that handles the authentication flow. Once it's deployed, the `js-agent` library will be talking to it to register identities. There is UI that acts as a wallet where you can select existing identities
-or create a new one.
-
-### Marketplace canister
-
-`dfx deploy dfinity_js_backend` - deploys the marketplace canister where the business logic is implemented.
-Basically, it implements functions like add, view, update, delete, and buy products + a set of helper functions.
-
-Do not forget to run `dfx generate dfinity_js_backend` anytime you add/remove functions in the canister or when you change the signatures.
-Otherwise, these changes won't be reflected in IDL's and won't work when called using the JS agent.
-
-### Marketplace frontend canister
-`dfx deploy dfinity_js_frontend` - deployes the frontend app for the `dfinity_js_backend` canister on IC.
+[LinkedIn](https://www.linkedin.com/in/saiswethasri1/) | [Email](mailto:swethasuda04@gmail.com)
